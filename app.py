@@ -4,7 +4,7 @@ from google import genai
 
 st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
 
-API_KEY = "AQ.Ab8RN6KaH2fCdlQF2Ms2IrrV8cfExj1LMN7OqE-4Kg1Zg8CgGg"
+API_KEY = "AQ.Ab8RN6Jgy85dHzkioJxdbDPYd0b9lZ7223Wsej8CbsJHTdUSqg"
 MODEL = "gemini-2.5-flash"
 
 client = genai.Client(api_key=API_KEY)
