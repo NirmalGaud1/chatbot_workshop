@@ -4,8 +4,7 @@ from google import genai
 
 st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
 
-API_KEY = "AQ.Ab8RN6Jgy85dHzkioJxdbDPYd0b9lZ7223Wsej8CbsJHTdUSqg"
-MODEL = "gemini-2.5-flash"
+API_KEY = st.secrets["GEMINI_API_KEY"]
 
 client = genai.Client(api_key=API_KEY)
 
@@ -31,24 +30,20 @@ if prompt := st.chat_input("Ask anything..."):
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
             try:
-                history = []
-                for msg in st.session_state.messages[:-1]:
-                    history.append({
+                contents = []
+
+                for msg in st.session_state.messages:
+                    contents.append({
                         "role": "user" if msg["role"] == "user" else "model",
                         "parts": [{"text": msg["content"]}]
                     })
 
                 response = client.models.generate_content(
-                    model=MODEL,
-                    contents=history + [
-                        {"role": "user", "parts": [{"text": prompt}]}
-                    ]
+                    model="gemini-2.5-flash",
+                    contents=contents
                 )
 
-                answer = response.text
-
-                if not answer:
-                    answer = "The model returned an empty response. Please try again."
+                answer = response.text or "No response received."
 
                 st.markdown(answer)
 
@@ -62,3 +57,4 @@ if prompt := st.chat_input("Ask anything..."):
 if st.button("Clear Chat"):
     st.session_state.messages = []
     st.rerun()
+
